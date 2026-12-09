@@ -1,6 +1,20 @@
 # IRENE -> Task 1:  To do: Turn the csv into a 2D array
     # every row is an array of strings
     # we need to turn the strings into numbers
+# From https://www.geeksforgeeks.org/pandas/reading-csv-files-in-python/
+import pandas as pd
+df = pd.read_csv("items.csv")
+# print(df) # Prints whole table
+
+items = df['Item'].values.tolist()
+values = df['Happiness'].values.tolist()
+weight = df['Price'].values.tolist()
+
+# print(items)
+# print(values)
+# print(weight)
+
+
 
 # BERNI: Task 2: implement knapsack on that to get the answer - save it and don't display yet
 
