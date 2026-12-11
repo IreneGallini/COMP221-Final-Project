@@ -1,27 +1,15 @@
-# IRENE -> Task 1:  To do: Turn the csv into a 2D array
-    # every row is an array of strings
-    # we need to turn the strings into numbers
-# From https://www.geeksforgeeks.org/pandas/reading-csv-files-in-python/
 import pandas as pd
 import random
 df = pd.read_csv("items.csv")
-# print(df) # Prints whole table
 
 items = df['Item'].values.tolist()
 values = df['Happiness'].values.tolist()
 weight = df['Price'].values.tolist()
 
-# print(items)
-# print(values)
-# print(weight)
-
-# BERNI: Task 2: implement knapsack on that to get the answer - save it and don't display yet
-
+# Knapsack implementation
 def knapsack(values, weight, C):
 	n = len(values)
-	A = [[0 for _ in range(C + 1)] for _ in range(n + 1)] # I forgot how to declare a 2D array in python
-	# so I got this structure from: 
-    # https://medium.com/@ryan_forrester_/how-to-make-a-matrix-in-python-a-detailed-guide-521c9a7d139e
+	A = [[0 for _ in range(C + 1)] for _ in range(n + 1)]
 
 	for c in range (C + 1):
 		A[0][c] = 0  
@@ -32,20 +20,6 @@ def knapsack(values, weight, C):
 			else: 
 				A[i][c] = max(A[i-1][c], A[i-1][c-weight[i-1]]+values[i-1])
 	return A[n][C] 
-
-
-# print(knapsack([60, 100, 120], [10, 20, 30], 50)) #should be 220
-# print(knapsack([60, 300, 120], [10, 20, 30], 20)) #should be 300
-
-
-# CALEB, AZU: Task 3 (2 people): Handle user input - add price and compare to budget and stop once price is over budget
-# if the user makes a mistake but still has options we keep going - they can add something eveif they
-# are over budget but they we tell them 
-# if there are no more lower options we stop the loop
-# keep track of the lowest prices to compare to what the user has left 
-
-# we give them three chances to get it
-# if they don't after the third time we show knapsack (maybe the table)
 
 # Create subset of the items
 numItems = 5

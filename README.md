@@ -41,3 +41,8 @@ cd COMP221-Final-Project
 .venv\Scripts\Activate.ps1
 python knapsack.py
 ```
+
+### Resources
+- How to create a 2D matrix in Python: https://medium.com/@ryan_forrester_/how-to-make-a-matrix-in-python-a-detailed-guide-521c9a7d139e
+
+- Pandas (how to turn columns into array lists): https://www.geeksforgeeks.org/pandas/reading-csv-files-in-python/
