@@ -95,4 +95,5 @@ while tryAgain:
     else:
         repeat = input("\nYou could have done better. Try again? (Type no, otherwise it is yes)\n")
         if repeat == "no":
+            print("\nYou could have gotten " + str(maxHappiness) + " happiness")
             tryAgain = False
